@@ -1,0 +1,124 @@
+/* styles.css - Challenge #2 (Skeleton: Rides Gallery) */
+
+
+/* 0) Base page */
+
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f7f9ff;   /* light background */
+    color: #222222;              /* main text color */
+    margin: 0; /* removes the default margin that browsers apply 
+    usually 8px default margin is applied */
+}
+
+/* 1) Container */
+
+.container {
+    max-width: 800px;
+
+    margin: 0 auto; /* Sets the top and bottom margin to 0, 
+    left and right margin to auto */
+    /* Basically it horizontally centers the element */
+    padding: 24px;
+}
+
+/* 2) Section heading */
+
+.site-header h1 { 
+    /* targets any <h1> element inside the site-header */
+
+    font-size: 25px; 
+    /* sets the font size to 3 times the size of the parent element's font */
+    font-weight: 700; /* makes the text BOLD */
+    margin: 0 0 8px 0;
+    /* top right bottom left, adds space below the heading */ 
+}
+
+.attractions h2 { 
+    /* question: why not .container .attractions h2? 
+    because .attractions is unique, it is specific enough */
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.6rem;
+    /* margin: 8px 0 16px 0; what if i never include this?? is it necessary? */
+
+
+}
+
+/* 3) Cards wrapper (center all cards horizontally) */
+
+.cards {
+    text-align: center; /* centers inline-block children */
+}
+
+/* 4) Card (size, spacing, border, rounded corners) */
+
+.card {
+
+    display: inline-block;   /* inline-block + centered wrapper = centered grid */
+    width: 240px;
+    margin: 8px;
+    vertical-align: top;
+    background-color: #ffffff;
+    border: 2px solid #dddddd;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    text-align: left;
+
+
+}
+
+/* 5) Card text (h3 title, paragraph blurb) */
+.card h3 {
+    font-size: 1.05rem;
+    margin: 10px 12px 4px 12px;
+    font-weight: 800;
+    color: #222222;
+}
+.card .blurb {
+    /* question: why is this .card .blurb and not .blurb? */
+    /* it ensures that .blurb styles only apply when it's inside a .card */
+    font-size: 0.95rem; /* slightly smaller than base font size */
+    color: #555555; 
+    line-height: 1.6; /* more readable line spacing */ 
+    margin: 0 12px 14px 12px; /* Top 0, right 12px, bottom 14px, left 12px */
+}
+
+/* 6) Card image (fit within card, centered) */
+.card img {
+    display: block; /* Makes the image behave like a block of element instead of inline 
+    so that u can use width and height properly */ 
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+/* 7) Hover state: change border to green, then make it wigglew */
+@keyframes wiggle {
+    0%   { transform: rotate(0deg); }
+    25%  { transform: rotate(3deg); }
+    50%  { transform: rotate(-3deg); }
+    75%  { transform: rotate(2deg); }
+    100% { transform: rotate(0deg); }
+    /* rotates slowly to the right, left, right and 0 again */
+}
+
+.card:hover {
+    border-color: #e32636;
+    animation: wiggle 0.4s ease;
+    /* triggers the wiggle animation, which runs for 0.4 seconds, 
+    with ease timing (speed of animation changes smoothly)  */
+}
+
+/* 8) Footer */
+.site-footer {
+    border-top: 1px solid #e7e7e7 ;
+    margin-top: 25px;
+    text-align: center;
+    color:#555555;
+    font-size: 0.9rem; /* footer to be small and subtle */
+
+    
+}
